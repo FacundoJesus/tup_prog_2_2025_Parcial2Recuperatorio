@@ -1,0 +1,17 @@
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\bin\Debug\net8.0-windows\Ejercicio.exe
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\bin\Debug\net8.0-windows\Ejercicio.deps.json
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\bin\Debug\net8.0-windows\Ejercicio.runtimeconfig.json
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\bin\Debug\net8.0-windows\Ejercicio.dll
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\bin\Debug\net8.0-windows\Ejercicio.pdb
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\obj\Debug\net8.0-windows\Ejercicio.Form1.resources
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\obj\Debug\net8.0-windows\Ejercicio.csproj.GenerateResource.cache
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\obj\Debug\net8.0-windows\Ejercicio.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\obj\Debug\net8.0-windows\Ejercicio.AssemblyInfoInputs.cache
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\obj\Debug\net8.0-windows\Ejercicio.AssemblyInfo.cs
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\obj\Debug\net8.0-windows\Ejercicio.csproj.CoreCompileInputs.cache
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\obj\Debug\net8.0-windows\Ejercicio.sourcelink.json
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\obj\Debug\net8.0-windows\Ejercicio.dll
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\obj\Debug\net8.0-windows\refint\Ejercicio.dll
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\obj\Debug\net8.0-windows\Ejercicio.pdb
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\obj\Debug\net8.0-windows\Ejercicio.genruntimeconfig.cache
+C:\Users\Facundo\source\repos\tup_prog_2_2025_Parcial2Recuperatorio\Parcial2Recuperatorio\Ejercicio\obj\Debug\net8.0-windows\ref\Ejercicio.dll
