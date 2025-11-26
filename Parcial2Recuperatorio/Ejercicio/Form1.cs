@@ -1,4 +1,5 @@
 using Ejercicio.Models;
+using System.Runtime.Serialization.Formatters.Binary;
 
 namespace Ejercicio
 {
@@ -11,7 +12,8 @@ namespace Ejercicio
 
         CentroDespachos centro = new CentroDespachos();
 
-        
+        Repartidor camionActual;
+
         private void ActualizarDeposito()
         {
             lsbVerSectorCarga.Items.Clear();
@@ -25,7 +27,11 @@ namespace Ejercicio
         private void ActualizarEntregas()
         {
             lsbListadoAEntregar.Items.Clear();
-            //foreach()
+
+            foreach (string paquete in camionActual.VerPaquetesAEntregar())
+            {
+                lsbListadoAEntregar.Items.Add(paquete);
+            }
         }
 
         private void btnRecibirPaquete_Click(object sender, EventArgs e)
@@ -33,7 +39,8 @@ namespace Ejercicio
             string dni = tbDNI.Text;
             string nombre = tbNombre.Text;
             string direccion = tbDireccion.Text;
-            centro.RecibirPaquete(dni, nombre, direccion);
+            Paquete paquete = centro.RecibirPaquete(dni, nombre, direccion);
+
 
             MessageBox.Show("Paquete recibido");
 
@@ -44,23 +51,31 @@ namespace Ejercicio
             tbDireccion.Clear();
         }
 
+
         private void btnPrepararCamion_Click(object sender, EventArgs e)
         {
             int capacidad = Convert.ToInt32(nudCapacidad.Value);
 
-            centro.PrepararCamion(capacidad);
+            camionActual = centro.PrepararCamion(capacidad);
+
+            ActualizarDeposito();
+            ActualizarEntregas();
 
             MessageBox.Show($"Camión Preparado con capacidad de {capacidad} paquetes");
 
+            Paquete paquete = camionActual.RevisarAEntregar();
+            lbDatoEntrega.Text = $"{paquete.Nombre}";
+
             FileStream fs = null;
-            string path = "paquetes_a_entregar" + ".csv";
+            string path = $"{centro.VerCamion()}" + ".CSV";
             try
             {
                 fs = new FileStream(path, FileMode.OpenOrCreate, FileAccess.Write);
                 centro.GenerarArchivoDeReparto(fs);
             }
-            catch(Exception ex) {
-                MessageBox.Show(ex.Message,"Error en la exportación de archivo",MessageBoxButtons.OK,MessageBoxIcon.Error);
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error en la exportación de archivo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -72,9 +87,72 @@ namespace Ejercicio
         {
             Paquete paquete = centro.DescargarCamion();
 
-            lsbVerSectorCarga.Items.Remove(paquete);
+            if (paquete == null)
+            {
+                MessageBox.Show("No hay paquetes para Entregar");
+            }
 
-            lsbVerSectorCarga.Items.Add(paquete);
+            if (camionActual != null)
+            {
+                ActualizarEntregas();
+
+                lbDatoEntrega.Text = "";
+
+                MessageBox.Show("Paquete Entregado!");
+            }
+            else
+            {
+                MessageBox.Show("Debes Preparar un camión!");
+            }
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            /*
+            FileStream fs = null;
+            try
+            {
+                fs = new FileStream("datos.bin",FileMode.Open,FileAccess.Read);
+                #pragma warning disable SYSLIB0011
+                BinaryFormatter bf = new BinaryFormatter();
+                #pragma warning restore SYSLIB0011
+                centro = bf.Deserialize(fs) as CentroDespachos;
+
+            }catch(Exception ex) {
+                MessageBox.Show(ex.Message,"Error al Deserializar",MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (fs != null) fs.Close();
+            }
+            
+            ActualizarDeposito();
+            ActualizarEntregas();
+            */
+        }
+
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            /*
+            FileStream fs = null;
+            try
+            {
+                fs = new FileStream("datos.bin", FileMode.Create, FileAccess.Write);
+                #pragma warning disable SYSLIB0011
+                BinaryFormatter bf = new BinaryFormatter();
+                #pragma warning restore SYSLIB0011
+                bf.Serialize(fs, centro);
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error al Serializar", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (fs != null) fs.Close();
+            }
+            */
         }
     }
 }

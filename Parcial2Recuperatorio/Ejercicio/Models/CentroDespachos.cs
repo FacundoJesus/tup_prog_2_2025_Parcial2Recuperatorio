@@ -21,32 +21,36 @@ namespace Ejercicio.Models
 
         public Repartidor PrepararCamion(int capacidad)
         {
-            Repartidor repartidor = new Repartidor(capacidad);
+            camion = new Repartidor(capacidad);
+
+            // Cargar automáticamente hasta llenar el camión o vaciar el depósito
+            while (camion.TieneCapacidadDisponible() && deposito.Count > 0)
+            {
+                CargarCamion();
+            }
             return camion;
         }
 
         public Paquete CargarCamion()
         {
-            if(camion.TieneCapacidadDisponible() == true)
+            if(camion.TieneCapacidadDisponible() == true && deposito.Count > 0)
             {
                 Paquete paquete = deposito.Dequeue();
                 camion.Cargar(paquete);
 
                 return paquete;
             }
-            return null;
-            
+            return null; 
         }
         
         public Paquete DescargarCamion()
         {
             Paquete paquete = null;
-            if (camion.Ocupacion > 0)
+            if(camion.Ocupacion > 0)
             {
                 paquete = camion.Descargar();
             }
-            return null;
-            
+            return paquete;
         }
 
         public void GenerarArchivoDeReparto(FileStream fs)
@@ -56,9 +60,9 @@ namespace Ejercicio.Models
             {
                 sw = new StreamWriter(fs);
                 sw.WriteLine("Documento;Nombre;Direccion"); //Escribo encabezado
-                foreach (Paquete p in deposito)
+                foreach (string paquete in camion.VerPaquetesAEntregar())
                 {
-                    sw.WriteLine(p.ToString());
+                    sw.WriteLine(paquete);
                 }
             }
             catch(Exception ex) { throw ex; }
@@ -85,4 +89,6 @@ namespace Ejercicio.Models
         }
 
     }
+
+
 }

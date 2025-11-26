@@ -31,13 +31,9 @@ namespace Ejercicio.Models
 
         public void Cargar(Paquete unPaquete)
         {
-            if(entregas.Count < this.Capacidad)
+            if(Ocupacion < this.Capacidad)
             {
                 entregas.Push(unPaquete);
-            }
-            else
-            {
-                throw new Exception("Capacidad no disponible");
             }
         }
 
@@ -54,7 +50,7 @@ namespace Ejercicio.Models
         public bool TieneCapacidadDisponible()
         {
             bool tieneCapacidad = false;
-            if(entregas.Count < this.Capacidad)
+            if(Ocupacion < this.Capacidad)
             {
                 tieneCapacidad = true;
             }
@@ -63,12 +59,17 @@ namespace Ejercicio.Models
 
         public string[] VerPaquetesAEntregar()
         {
-            string[] paquetes = new string[entregas.Count];
+            string[] paquetes = new string[Ocupacion];
             int i = 0;
             foreach(Paquete p in entregas) {
                 paquetes[i++] = p.ToString();
             }
             return paquetes;
+        }
+
+        public override string ToString()
+        {
+            return $"Ocupacion{this.Ocupacion}-Capacidad{this.Capacidad}";
         }
     }
 }
